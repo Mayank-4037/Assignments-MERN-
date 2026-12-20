@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Books</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+            crossorigin="anonymous"
+        />
+    </head>
+    <body>
+        <h1  style="text-align: center;">Book Details</h1>
+        <form id="bookform" style="margin: auto; width: 50%">
+            <div class="mb-3">
+                <label class="form-label">Book id</label>
+                <input type="text" class="form-control" name="id" id="id" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Book name</label>
+                <input type="text" class="form-control" name="name" id="name" />
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label"
+                    >Book Author</label
+                >
+                <input
+                    type="text"
+                    class="form-control"
+                    name="author"
+                    id="author"
+                />
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label"
+                    >Book type</label
+                >
+                <input type="text" class="form-control" name="type" id="type" />
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label"
+                    >Book price</label
+                >
+                <input
+                    type="number"
+                    class="form-control"
+                    name="price"
+                    id="price"
+                />
+            </div>
+            <button type="submit" class="btn-solid theme-primary">
+                display details
+            </button>
+        </form>
+
+        <div
+            class="border rounded overflow-hidden"
+            style="width: 50%; margin: auto; margin-top: 10px"
+        >
+            <table class="table table-striped mb-0">
+                <thead>
+                    <th>Book id</th>
+                    <th>Book name</th>
+                    <th>Author</th>
+                    <th>Type</th>
+                    <th>Price</th>
+                </thead>
+                <tbody id="tb">
+                    <tfoot>
+                    <tr style="">
+                        <td style="text-align: right;" colspan="4">Total:</td>
+                        <td id="lastrow"">0</td>
+                    </tr>
+                    </tfoot>
+                </tbody>
+            </table>
+        </div>
+
+        <script>
+            const form = document.querySelector("#bookform");
+            let totalprice = 0;
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+
+                let data = new FormData(form);
+                let table = document.getElementById("tb");
+                totalprice += Number(data.get("price"));
+                let lastrow = document.getElementById("lastrow");
+                let row = `<tr>
+  <td>${data.get("id")}</td>
+  <td>${data.get("name")}</td>
+  <td>${data.get("author")}</td>
+  <td>${data.get("type")}</td>
+  <td>${data.get("price")}</td>
+
+  </tr>`;
+                table.innerHTML += row;
+                lastrow.innerHTML=totalprice
+            });
+        </script>
+    </body>
+</html>
